@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To my favorite human 💛</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #f5f0ff 100%);
+      color: #333;
+      overflow: hidden;
+      cursor: default;
+    }
+    .container {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    h1 {
+      font-size: 3.8rem;
+      margin: 0 0 0.8rem;
+      color: #ff6b9d;
+      text-shadow: 0 4px 20px rgba(255,107,157,0.3);
+      animation: float 7s ease-in-out infinite;
+    }
+    .heart {
+      font-size: 5rem;
+      margin: 0.4rem 0 1.2rem;
+      animation: beat 1.2s infinite;
+    }
+    p {
+      font-size: 1.5rem;
+      max-width: 600px;
+      line-height: 1.5;
+      margin: 0.8rem 0 2rem;
+      color: #444;
+    }
+    .small {
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+    .buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      font-size: 1.3rem;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      background: #ff8dc7;
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 6px 20px rgba(255, 109, 161, 0.35);
+    }
+    .btn:hover {
+      transform: translateY(-4px) scale(1.08);
+      background: #ff5a9e;
+      box-shadow: 0 12px 30px rgba(255, 90, 158, 0.45);
+    }
+    .btn:active {
+      transform: translateY(-1px) scale(0.97);
+    }
+    .floating-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart-float {
+      position: absolute;
+      font-size: 2rem;
+      animation: rise linear forwards;
+      opacity: 0.7;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.25); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-20px); }
+    }
+    @keyframes rise {
+      0%   { transform: translateY(120vh) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Hey beautiful…</h1>
+  <div class="heart">💗</div>
+  
+  <p>
+    I know assignments are kicking your butt right now and everything feels heavy.<br>
+    Just wanted to sneak in and remind you that you're doing great,<br>
+    even when it doesn't feel like it.
+  </p>
+
+  <p class="small">and also… I miss your smile a little extra today</p>
+
+  <div class="buttons">
+    <button class="btn" onclick="alert('You just got 1,000 bonus kisses 😘😘😘')">Steal a kiss</button>
+    <button class="btn" onclick="alert('Mental hug deployed! 🤗\nHolding you for minimum 30 seconds.')">Get a hug</button>
+    <button class="btn" onclick="alert('You are allowed to do nothing for 20 minutes today\nProfessor Rae approves ❤️')">Official break pass</button>
+  </div>
+</div>
+
+<div class="floating-hearts" id="hearts"></div>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart-float";
+    heart.innerHTML = ["💗","💖","💕","✨","💘"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 8 + 10) + "s";
+    heart.style.fontSize = (Math.random() * 1.8 + 1.2) + "rem";
+    document.getElementById("hearts").appendChild(heart);
+    
+    setTimeout(() => heart.remove(), 15000);
+  }
+
+  setInterval(createHeart, 600);
+  // first few right away
+  for(let i = 0; i < 8; i++) setTimeout(createHeart, i * 300);
+</script>
+
+</body>
+</html>
